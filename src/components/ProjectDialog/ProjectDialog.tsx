@@ -44,7 +44,7 @@ export default function ProjectDialog({ project, onClose }: Props) {
                     aria-label="閉じる"
                     onClick={() => ref.current?.close()}
                 >
-                    ×
+                    ✖
                 </button>
 
                 {/* Gallery */}
