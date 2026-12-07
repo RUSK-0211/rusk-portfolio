@@ -1,10 +1,13 @@
 import type { Project } from "@/types"
-import PortfolioIcon from "@/assets/images/portfolio_icon.png"
-import OverseasThumb from "@/assets/images/Overseas_thumb.png"
 import DroneImage from "@/assets/images/Drone_thumb.jpg"
 import LiveFxImage from "@/assets/images/LiveFx_thumb.jpg"
+import LiveFxPCImage from "@/assets/images/LiveFx_controlPC.jpg"
 import QuizThumb from "@/assets/images/FE_Speed_Quiz_thumb.png"
+import Quizmulti from "@/assets/images/Quiz_multi.png"
+import OverseasThumb from "@/assets/images/Overseas_thumb.png"
+import OverseasGallery from "@/assets/images/Overseas_Gallery.png"
 import OthelloThumb from "@/assets/images/othello_image.png"
+import PortfolioIcon from "@/assets/images/portfolio_icon.png"
 
 export const collaborativeProjects: Project[] = [
     {
@@ -44,6 +47,7 @@ export const collaborativeProjects: Project[] = [
         thumb: "LiveFx",
         thumbImage: LiveFxImage,
         thumbVariant: "banner",
+        images: [LiveFxPCImage],
         name: "LiveFx",
         desc: "ライブパフォーマンス向けの双方向インタラクティブシステムです。入学式では約3,000人の同時接続を実現し、スマートフォンとコントロールPCを連携させ、リアルタイムで視覚効果を配信する仕組みを構築しました。",
         content: "私は「参加者一人ひとりの入力が演出として可視化される体験」を重視し、演出の企画段階から関わりました。入学生の「希望」を桜の花びらに見立て、各自の入力が集まることでスクリーン上の桜が満開になる演出を提案・実現しました。",
@@ -59,6 +63,7 @@ export const collaborativeProjects: Project[] = [
         thumb: "QUIZ",
         thumbImage: QuizThumb,
         thumbVariant: "banner",
+        images: [Quizmulti],
         name: "FE Speed Quiz",
         desc: "基本情報技術者試験の学習効率を高めるために制作した早押しクイズアプリです。",
         content: "一問一答形式でテンポよく問題を解けるよう設計し、短時間で繰り返し学習できることを重視しました。",
@@ -77,6 +82,7 @@ export const personalProjects: Project[] = [
         thumb: "OVERSEAS",
         thumbImage: OverseasThumb,
         thumbVariant: "banner",
+        images: [OverseasGallery],
         name: "Overseas Training Site",
         desc: "海外研修で訪れた施設や観光地、学びを紹介するWebサイトです。",
         content: "報告会で使用するため、短期間で必要な情報を整理し、シンプルで見やすい構成で制作しました。",

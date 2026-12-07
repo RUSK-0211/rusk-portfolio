@@ -8,8 +8,7 @@ type Props = {
 
 export default function ProjectDialog({ project, onClose }: Props) {
     const {
-        thumbImage,
-        thumbVariant = "icon",
+        images = [],
         name,
         desc,
         content,
@@ -48,13 +47,21 @@ export default function ProjectDialog({ project, onClose }: Props) {
                     ×
                 </button>
 
-                {/* 大きいサムネイル（bannerで画像がある場合のみ） */}
-                {thumbImage && thumbVariant === "banner" && (
-                    <img
-                        src={thumbImage}
-                        alt={`${name} のサムネイル`}
-                        className="project-dialog-hero"
-                    />
+                {/* Gallery */}
+                {images.length > 0 && (
+                    <div
+                        className="project-dialog-gallery"
+                        data-count={Math.min(images.length, 2)}
+                    >
+                        {images.slice(0, 2).map((src, i) => (
+                            <img
+                                key={src}
+                                src={src}
+                                alt={`${name} のスクリーンショット ${i + 1}`}
+                                className="project-dialog-image"
+                            />
+                        ))}
+                    </div>
                 )}
 
                 <div className="project-dialog-content">

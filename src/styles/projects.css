@@ -404,13 +404,25 @@ html:has(.project-dialog[open]) {
     overscroll-behavior: contain;
 }
 
-/* Sumbnail */
-.project-dialog-hero {
+/* Gallery */
+.project-dialog-gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    background: var(--line);
+    /* 2枚の間の細い仕切り線として見える */
+    border-bottom: 1px solid var(--line);
+}
+
+.project-dialog-gallery[data-count="2"] {
+    grid-template-columns: 1fr 1fr;
+}
+
+.project-dialog-image {
     display: block;
     width: 100%;
-    height: clamp(140px, 24vh, 200px);
+    height: clamp(140px, 30vh, 400px);
     object-fit: cover;
-    border-bottom: 1px solid var(--line);
 }
 
 /* content */

@@ -44,6 +44,7 @@ export type Project = {
     thumb: string
     thumbImage?: string
     thumbVariant?: "icon" | "banner"
+    images?: string[]
     name: string
     desc: string
     content: string
