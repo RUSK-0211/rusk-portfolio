@@ -1,19 +1,19 @@
+import { useState } from "react"
 import type { Project } from "@/types"
+import ProjectDialog from "@/components/ProjectDialog"
 
-export default function ProjectCard({
-    thumb,
-    thumbImage,
-    thumbVariant = "icon",
-    name,
-    desc,
-    content,
-    tags,
-    techStack,
-    role,
-    period,
-    teamSize,
-    links,
-}: Project) {
+export default function ProjectCard(project: Project) {
+    const {
+        thumb,
+        thumbImage,
+        thumbVariant = "icon",
+        name,
+        desc,
+        tags,
+    } = project
+
+    const [open, setOpen] = useState(false)
+
     const isBanner = thumbVariant === "banner"
 
     const cardClassName = isBanner
@@ -43,28 +43,8 @@ export default function ProjectCard({
             <div className="project-card-body">
                 <div className="project-card-title">{name}</div>
 
-                {/* 概要 */}
-                {desc && (
-                    <div className="project-section">
-                        <h4 className="project-section-title">概要</h4>
-                        <p className="project-section-body">{desc}</p>
-                    </div>
-                )}
-
-                {/* 詳細 */}
-                {content && (
-                    <div className="project-section">
-                        <h4 className="project-section-title">役割・工夫</h4>
-                        <p className="project-section-body">{content}</p>
-                    </div>
-                )}
-
-
-                <div className="project-card-meta">
-                    <div><strong>役割:</strong> {role}</div>
-                    <div><strong>期間:</strong> {period}</div>
-                    {teamSize && <div><strong>チーム人数:</strong> {teamSize}人</div>}
-                </div>
+                {/* 概要（一覧では見出しなしの短い説明のみ） */}
+                {desc && <p className="project-card-desc">{desc}</p>}
 
                 <div className="project-card-tags">
                     {tags.map((t) => (
@@ -72,27 +52,21 @@ export default function ProjectCard({
                     ))}
                 </div>
 
-                <div className="project-card-tech">
-                    {techStack.map((t) => (
-                        <span key={t} className="project-card-tech-item">{t}</span>
-                    ))}
-                </div>
-
                 <div className="project-card-links">
-                    {links.map((l) => (
-                        <a
-                            key={l.label}
-                            href={l.href}
-                            className="project-card-link"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            {l.label}
-                        </a>
-                    ))}
+                    <button
+                        type="button"
+                        className="project-card-link project-card-link--button"
+                        onClick={() => setOpen(true)}
+                    >
+                        詳細を見る
+                    </button>
                 </div>
-
             </div>
+
+            {/* 詳細ウィンドウ（開いている間だけ描画） */}
+            {open && (
+                <ProjectDialog project={project} onClose={() => setOpen(false)} />
+            )}
         </div>
     )
 }
