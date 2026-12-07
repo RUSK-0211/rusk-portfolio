@@ -325,7 +325,6 @@
 }
 
 .project-card-link:hover {
-    text-decoration: underline;
     background: var(--surface);
     color: var(--accent-amber);
 }
@@ -513,7 +512,7 @@ html:has(.project-dialog[open]) {
 }
 
 .project-card-link--button::after {
-    content: "→";
+    content: "➡";
 }
 
 .project-card-link--button:hover::after {
