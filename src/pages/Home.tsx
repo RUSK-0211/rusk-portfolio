@@ -106,7 +106,7 @@ export default function HomeView({nav}: HomeViewProps) {
 
             <footer className="footer">
                 <span>© 2026 Rino Kudo</span>
-                <span>Last Updated: 2026-11-16</span>
+                <span>Last Updated: 2026-12-07</span>
             </footer>
 
         </Shell>
