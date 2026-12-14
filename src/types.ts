@@ -4,9 +4,17 @@ export type NavFn = (view: View, scrollId?: string) => void
 
 export type HomeViewProps = {nav: NavFn}
 
+export type SkillLevel = 1 | 2 | 3 | 4 | 5
+
+export type SkillWork = {
+    title: string
+    href: string // 作品ページへのパス
+}
+
 export type SkillItem = {
     name: string
-    pct: number
+    level: SkillLevel
+    works?: SkillWork[] // 使った作品(任意)
 }
 
 export type SkillCategory = {

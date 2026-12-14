@@ -5,16 +5,17 @@ import { CONTACT_LINKS } from "@/data/contact"
 import Shell from "@/components/Shell"
 import SectionTitle from "@/components/SectionTitle"
 import SkillCard from "@/components/SkillCard"
+import SkillLegend from "@/components/SkillCard/SkillLegend"
 import CertificationCard from "@/components/CertificationCard"
 import ContactLink from "@/components/ContactLink"
 
-export default function HomeView({nav}: HomeViewProps) {
+export default function HomeView({ nav }: HomeViewProps) {
     return (
         <Shell>
             {/* Hero */}
             <section className="hero">
                 <div className="hero-label">
-                    <span className="hero-label-dot"/>
+                    <span className="hero-label-dot" />
                     IT STUDENT / CURRENTLY LEARNING
                 </div>
 
@@ -22,7 +23,7 @@ export default function HomeView({nav}: HomeViewProps) {
 
                 <div className="hero-typed">
                     プロジェクトマネジメント について勉強中...
-                    <span className="hero-cursor"/>
+                    <span className="hero-cursor" />
                 </div>
 
                 <p className="hero-description">
@@ -63,7 +64,10 @@ export default function HomeView({nav}: HomeViewProps) {
             {/* Skills */}
             <section className="section" id="skills">
                 <SectionTitle title="Skills" />
-                <p className="skills-intro">※各スキルの習熟度は、学習・制作経験をもとにした自己評価です。</p>
+                <p className="skills-intro">
+                    ◆の数は自己評価です。使った作品があるものは、作品ページへ移動できます。
+                </p>
+                <SkillLegend />
                 <div className="skills-grid">
                     {skillCategories.map((cat) => (
                         <SkillCard key={cat.title} {...cat} />

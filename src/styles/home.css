@@ -183,19 +183,76 @@
     color: var(--ink);
 }
 
-.skill-bar {
-    margin-bottom: 20px;
-    height: 4px;
-    background: var(--surface-2);
-    border-radius: 2px;
-    overflow: hidden;
+/* 凡例 */
+.skill-legend {
+    border: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 20px 24px;
+    border-radius: 10px;
+    background: var(--surface);
+    font-size: 0.9rem;
+}
+.skill-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-.skill-bar-fill {
-    height: 100%;
+/* 花びら */
+.diamonds {
+    display: inline-flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+.diamond {
+    width: 12px;
+    height: 16px;
+    background: var(--surface-2);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); /* ひし形 */
+}
+.diamond-on {
     background: var(--amber-soft);
-    border-radius: 2px;
-    transition: width .6s ease;
+}
+
+/* 項目:名前を左、花びらを右 */
+.skill-item {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.skill-item:last-child {
+    border-bottom: none;
+}
+.skill-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 使った作品 */
+.skill-works {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.8rem;
+}
+.skill-works-label {
+    color: #777;
+}
+.skill-work-tag {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #efe6d4;
+    color: #7a5d2c;
+    text-decoration: none;
+}
+.skill-work-tag:hover {
+    text-decoration: underline;
 }
 
 @media (max-width: 560px) {
